@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>肖杭沂 · AI 视频制作交互式作品集 | AIGC Director Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <canvas id="nodeCanvas"></canvas>
+
+  <div class="app-shell">
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">肖杭沂</span>
+          <span class="brand-tag">AIGC STUDIO</span>
+        </a>
+        <div class="nav-links">
+          <a href="#pipeline">AI 工作流</a>
+          <a href="#char-lab">角色一致性实验室</a>
+          <a href="#works">全部作品 (15)</a>
+          <a href="#agent">AI 面试官问答</a>
+        </div>
+        <a href="./resume.pdf" target="_blank" class="nav-cta">查看 PDF 简历</a>
+      </div>
+    </nav>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse"></span>
+              <span>OPEN FOR AI VIDEO / AIGC ROLES · 可随时到岗</span>
+            </div>
+            <h1>
+              用 <span class="grad">AIGC 工业化工作流</span><br />
+              重构短片、短剧与视觉叙事
+            </h1>
+            <p class="hero-bio">
+              我是肖杭沂，拥有 4 年海外全英文学习与工作环境，在生成式 AI 刚兴起时便投入研究与实战。
+              本作品集收录 15 部原创 AI 视频短片，覆盖电影级写实、竖屏微短剧、跨场景角色一致性 PV 与奇幻动作番剧。
+            </p>
+            <div class="hero-actions">
+              <a href="#works" class="btn-primary">探索 15 部原创短片</a>
+              <a href="#char-lab" class="btn-ghost">体验角色一致性实验室</a>
+              <a href="./resume.pdf" target="_blank" class="btn-ghost">下载简历 PDF</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <div class="stat-val">15</div>
+                <div class="stat-label">原创 AI 短片</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">10+</div>
+                <div class="stat-label">实战 AIGC 工具</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">5 场景</div>
+                <div class="stat-label">同角色稳定锁定</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">4 年</div>
+                <div class="stat-label">全英文海外背景</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-reel">
+            <div class="reel-header">
+              <div class="reel-dots"><span></span><span></span><span></span></div>
+              <span id="reelStatus">DIRECTOR REEL // AUTO PREVIEW</span>
+            </div>
+            <div class="reel-video-wrap">
+              <video id="heroVideo" muted loop playsinline autoplay preload="metadata"></video>
+              <div class="reel-overlay">
+                <div class="reel-badge" id="heroReelBadge">CINEMATIC REALISM</div>
+                <div class="reel-title" id="heroReelTitle">对峙 · 无声交锋（母版）</div>
+              </div>
+            </div>
+            <div class="reel-footer">
+              <div class="reel-switchers" id="heroSwitchers"></div>
+              <button class="reel-chip" id="heroOpenModal">放映厅精看</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE AI PIPELINE -->
+      <section class="section" id="pipeline">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">01 // INTERACTIVE WORKFLOW</div>
+              <h2 class="section-title">可交互 AI 视频生产管线</h2>
+            </div>
+            <p class="section-desc">点击左侧任意生产节点，查看对应环节的实战工具组合、控制方法与关联代表作。</p>
+          </div>
+          <div class="pipeline-wrap">
+            <div class="pipeline-nodes" id="pipelineNodes"></div>
+            <div class="pipeline-inspector" id="pipelineInspector"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHARACTER CONSISTENCY LAB -->
+      <section class="section" id="char-lab">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">02 // CHARACTER CONSISTENCY LAB</div>
+              <h2 class="section-title">跨场景角色一致性实验台</h2>
+            </div>
+            <p class="section-desc">AI 视频最难的痛点之一是多镜头换脸与串色。点击下方 5 个不同场景，实时检验同一对角色的跨镜头稳定度。</p>
+          </div>
+          <div class="lab-panel">
+            <div class="lab-stage">
+              <div class="lab-hud" id="labHud">LOCKED // SCENE 01</div>
+              <video id="labVideo" controls loop playsinline muted autoplay preload="metadata"></video>
+            </div>
+            <div class="lab-controls">
+              <div>
+                <div class="section-kicker" id="labEnTitle">STUDIO DEBUT</div>
+                <div class="lab-meta-title" id="labTitle">练功房初见 · 角色定妆</div>
+              </div>
+              <p class="lab-meta-desc" id="labDesc"></p>
+              <div class="anchor-tags">
+                <span class="anchor-tag">锁定：粉发 + 黑色贝雷帽</span>
+                <span class="anchor-tag">锁定：黑白蝴蝶结大衣</span>
+                <span class="anchor-tag">锁定：金发狐耳 + 蓝百褶裙</span>
+              </div>
+              <div class="scene-strip" id="labSceneStrip"></div>
+              <div>
+                <button class="btn-ghost" id="labInspectBtn">查看本镜 Prompt 与参数拆解</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FULL WORKS GALLERY -->
+      <section class="section" id="works">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">03 // FULL SHOWCASE (15 WORKS)</div>
+              <h2 class="section-title">全量原创 AI 视频展映厅</h2>
+            </div>
+            <p class="section-desc">鼠标悬停卡片可静默预览动态画面；点击任意作品进入放映厅，查看完整音画、工具链与双语 Prompt 拆解。</p>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group" id="categoryFilters">
+              <button class="filter-btn active" data-cat="all">全部作品 (15)</button>
+              <button class="filter-btn" data-cat="cinematic">电影级写实 (4)</button>
+              <button class="filter-btn" data-cat="drama">竖屏短剧与氛围 (3)</button>
+              <button class="filter-btn" data-cat="anime">角色一致性 PV (5)</button>
+              <button class="filter-btn" data-cat="fantasy">奇幻动作动画 (3)</button>
+            </div>
+            <div class="filter-group" id="aspectFilters">
+              <button class="filter-btn active" data-ori="all">全部画幅</button>
+              <button class="filter-btn" data-ori="landscape">横屏 / 宽银幕</button>
+              <button class="filter-btn" data-ori="portrait">9:16 竖屏</button>
+            </div>
+          </div>
+
+          <div class="works-grid" id="worksGrid"></div>
+        </div>
+      </section>
+
+      <!-- AI INTERVIEWER AGENT -->
+      <section class="section" id="agent">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">04 // INTERACTIVE RESUME AGENT</div>
+              <h2 class="section-title">AI 面试官快捷问答终端</h2>
+            </div>
+            <p class="section-desc">想快速了解我的工具熟练度、实习成果或合作方式？点击预设问题或直接输入关键词对话。</p>
+          </div>
+          <div class="terminal-grid">
+            <div class="profile-card">
+              <div>
+                <div class="profile-top">
+                  <img src="./photo.jpg" alt="肖杭沂" class="profile-avatar" />
+                  <div>
+                    <div class="profile-name">肖杭沂</div>
+                    <div class="profile-role">AI视频制作 / AIGC视觉内容制作</div>
+                    <div class="profile-meta">利兹大学硕士 · 威敏 &amp; 中传本科 · 中英双语</div>
+                  </div>
+                </div>
+                <div class="contact-list" style="margin-top:16px;">
+                  <div><span>PHONE</span><span>18138963158</span></div>
+                  <div><span>EMAIL</span><span>1163521541@qq.com</span></div>
+                  <div><span>STACK</span><span>TapNow / LibTV / 小云雀 / Updream / 即梦 / ComfyUI</span></div>
+                  <div><span>STATUS</span><span>全职 / 实习均可 · 随时到岗</span></div>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="./resume.pdf" target="_blank" class="btn-primary" style="flex:1; justify-content:center;">打开完整 PDF 简历</a>
+                <button class="btn-ghost" id="copyContactBtn">复制联系方式</button>
+              </div>
+            </div>
+
+            <div class="ai-terminal">
+              <div class="terminal-bar">
+                <span>XIAO_AGENT // ONLINE</span>
+                <span>INTERACTIVE Q&amp;A</span>
+              </div>
+              <div class="terminal-log" id="terminalLog">
+                <div class="msg bot">你好，欢迎来到肖杭沂的 AI 作品集。你可以点击下方问题标签，或直接输入关键词（如“工具”“一致性”“实习”“英文”“联系”）快速了解我。</div>
+              </div>
+              <div class="qa-chips" id="qaChips"></div>
+              <form class="terminal-input-row" id="terminalForm">
+                <input type="text" id="terminalInput" placeholder="输入想问的问题，例如：你擅长哪些 AI 视频工具？" autocomplete="off" />
+                <button type="submit">SEND</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="mono">XIAO HANGYI · AIGC VIDEO PORTFOLIO · BUILT FOR INTERACTIVE REVIEW</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DIRECTOR'S CUT MODAL -->
+  <div class="modal-backdrop" id="videoModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-stage" id="modalStage">
+        <video id="modalVideo" controls playsinline autoplay></video>
+      </div>
+      <div class="modal-info">
+        <div class="modal-top">
+          <div>
+            <div class="section-kicker" id="modalEnTitle">TITLE</div>
+            <h3 id="modalTitle" style="font-size:19px;">作品标题</h3>
+          </div>
+          <button class="modal-close" id="modalClose" title="关闭 (ESC)">×</button>
+        </div>
+
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="tool-pills" id="modalTools" style="margin-bottom:0;"></div>
+
+        <div class="detail-block">
+          <h4>// 作品简介</h4>
+          <p id="modalSummary"></p>
+        </div>
+
+        <div class="detail-block">
+          <h4>// 导演与 AI 控制拆解</h4>
+          <p id="modalBreakdown"></p>
+        </div>
+
+        <div class="detail-block">
+          <h4>// 参考英文 PROMPT 结构</h4>
+          <div class="prompt-card">
+            <div id="modalPrompt"></div>
+            <button class="copy-btn" id="copyPromptBtn">复制参考 Prompt</button>
+          </div>
+        </div>
+
+        <div class="modal-nav">
+          <button id="modalPrev">← 上一部作品</button>
+          <button id="modalNext">下一部作品 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
