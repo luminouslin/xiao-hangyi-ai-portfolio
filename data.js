@@ -1,68 +1,56 @@
 window.PORTFOLIO_DATA = {
   creator: {
     name: "肖杭沂",
-    enName: "XIAO HANGYI",
-    role: "AI视频制作 / AIGC视觉内容制作",
-    tagline: "用 AI 工作流把脑海里的镜头变成可落地的视听作品",
-    bio: "4 年海外全英文学习与工作背景，自生成式 AI 兴起初期即持续投入实战；擅长结合多模型工具链完成从脚本分镜、角色一致性锁定到动态成片的完整 AI 视频制作。",
+    role: "AI 视频制作 · 视觉内容创作者",
     phone: "18138963158",
-    email: "1163521541@qq.com",
-    location: "全职 / 实习均可 · 可随时到岗"
+    email: "1163521541@qq.com"
   },
-  pipelineNodes: [
+  workflowSteps: [
     {
-      id: "script",
       step: "01",
-      title: "创意脚本 & 双语 Prompt",
-      enTitle: "SCRIPT & PROMPT ENGINEERING",
+      title: "先定故事与镜头，再写提示词",
       tools: ["ChatGPT", "Claude", "Gemini", "DeepSeek"],
-      summary: "依托 4 年海外全英文背景，直接构建结构化中英双语分镜脚本与镜头语言提示词，精准拆解景别、情绪、光线与运动轨迹。",
-      highlights: [
-        "将抽象创意拆解为逐镜可执行的 Shot List（景别 / 机位 / 光影 / 运镜）",
-        "针对不同视频模型特性优化英文 Prompt 权重与负面约束词",
-        "批量迭代多版本剧情节奏，适配 15s 广告切片到 2 分钟竖屏微短剧"
+      summary: "拿到一个想法后，我不会直接去抽卡，而是先用大模型把画面拆成具体镜头：谁在画面里、景别多大、光线从哪来、情绪怎么转折。因为有 4 年海外全英文学习环境，我习惯直接写英文镜头描述，省去翻译失真，出图更贴近预期。",
+      notes: [
+        "把模糊脑洞拆成逐镜清单：景别、机位、动作幅度、光线方向",
+        "根据不同视频模型的脾气调整提示词长短，少堆空洞形容词",
+        "做竖屏短剧时会先卡好前 3 秒的冲突镜头和字幕节奏"
       ],
       filterCategory: "drama"
     },
     {
-      id: "keyframe",
       step: "02",
-      title: "关键帧出图 & 角色锁定",
-      enTitle: "KEYFRAME & CHARACTER LOCK",
+      title: "先稳住角色和画风，再进动态",
       tools: ["Midjourney", "ComfyUI", "TapNow", "Updream"],
-      summary: "在进入动态生成前先锁死画风基准与角色五官/服饰锚点，解决多镜头切换时最容易出现的“换脸”与风格漂移问题。",
-      highlights: [
-        "构建统一角色视觉锚点，实现同角色跨 5+ 场景稳定出镜（练功房 / 花海 / 录音室等）",
-        "利用 TapNow 与 ComfyUI 节点流控制构图、景深与角色交互站位",
-        "针对宽银幕写实与二次元番剧分别建立独立的光影与质感预设"
+      summary: "做系列短片最头疼的就是切一个镜头人就变样。我的办法是在动起来之前，先把主角的定妆图和关键帧死磕出来，把发色、五官、衣服细节和整片色调定死，后面再往不同场景里迁移。",
+      notes: [
+        "同一对二次元角色跨 5 个不同场景连续出镜，反复校准脸和服装细节",
+        "在 TapNow 和 ComfyUI 里调好构图和景深，减少动态阶段抽废片",
+        "写实片重点控皮肤质感和自然光，避免一眼假的‘AI 塑料磨皮感’"
       ],
       filterCategory: "anime"
     },
     {
-      id: "motion",
       step: "03",
-      title: "图生视频 & 运镜控制",
-      enTitle: "VIDEO GENERATION & MOTION",
+      title: "按画面需求挑顺手的视频工具",
       tools: ["即梦 AI", "LibTV", "小云雀", "TapNow", "B站 AI 视频"],
-      summary: "根据不同题材的动态需求灵活组合多平台视频模型，平衡画面稳定性、微表情自然度与大动态动作张力。",
-      highlights: [
-        "欧美电影感双人正反打：精细控制眼神焦点、情绪微表情与浅景深虚化",
-        "奇幻动作番剧：调度丁达尔光束、武器挥动与多镜位快速剪辑节奏",
-        "高难度上帝视角/前景透过鱼缸等创意运镜实验与参数抽卡筛选"
+      summary: "没有哪一个模型什么都能通吃。写实情绪特写、二次元大动作、竖屏口型剧情各有顺手的工具，我会混搭着来，重点盯着人物眼神、手部动作和背景稳不稳定，不行就换镜头角度重来。",
+      notes: [
+        "宽银幕双人对手戏：控住微表情、眼神焦点和过肩正反打的连贯感",
+        "奇幻动作短片：把控拔剑、光束和长发飘动的物理节奏",
+        "遇到手部或透视容易崩的镜头，主动用景别切换和局部特写绕开"
       ],
       filterCategory: "cinematic"
     },
     {
-      id: "delivery",
       step: "04",
-      title: "剪辑合成 & 多画幅交付",
-      enTitle: "EDITING & MULTI-ASPECT DELIVERY",
+      title: "把零散镜头剪成有呼吸感的短片",
       tools: ["LibTV", "小云雀", "Updream", "即梦 AI"],
-      summary: "完成多镜头节奏拼接、音画同步与画幅适配，覆盖 2.35:1 电影宽银幕、16:9 番剧横屏与 9:16 竖屏短剧主流规格。",
-      highlights: [
-        "针对不同投放终端（影院宽屏 / 网页展示 / 抖音小红书竖屏）输出最优画幅",
-        "把控镜头呼吸感、情绪留白与转场连贯性，消除 AI 生硬切片感",
-        "快速复盘废片原因并反向修正前置 Prompt，持续提升单次出片良率"
+      summary: "AI 生成出来的往往是一段段 5 秒 10 秒的素材，真正决定成片观感的是剪辑节奏、留白和声音情绪。我会按最终观看场景调好画幅（宽银幕、16:9 或 9:16 竖屏），把生硬的片段接顺。",
+      notes: [
+        "删掉多余的废帧和卡顿起手，只留情绪和动作最自然的那几秒",
+        "根据题材选画幅：欧美对戏用 2.35:1 宽银幕，故事短剧用 9:16 竖屏",
+        "每剪完一条都会记下哪里容易穿帮，下一条直接在提示词里避坑"
       ],
       filterCategory: "fantasy"
     }
@@ -71,9 +59,9 @@ window.PORTFOLIO_DATA = {
     {
       id: "3680_raw",
       title: "对峙 · 无声交锋（母版）",
-      enTitle: "THE CONFRONTATION · MASTER",
+      subtitle: "欧美电影感双人正反打 · 宽银幕原片",
       category: "cinematic",
-      categoryLabel: "电影级写实",
+      categoryLabel: "电影感写实",
       file: "videos/3680_raw.MP4",
       poster: "posters/3680_raw.jpg",
       duration: "00:30",
@@ -82,14 +70,13 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: true,
       tools: ["TapNow", "即梦 AI", "Updream"],
-      summary: "2.33:1 电影宽银幕欧美双人正反打对手戏，重点验证 AI 在高质感皮肤纹理、眼神压迫感与连续对话微表情上的电影级还原度。",
-      breakdown: "采用标准正反打过肩镜头（OTS）切换，严格锁定男女主角面部骨相与侧逆光自然光比，避免长镜头对话中的五官漂移与面部伪影。",
-      promptSample: "Cinematic 2.35:1 anamorphic shot, tense confrontation between a rugged man and a blonde woman in black blazer, over-the-shoulder reverse angle, natural overcast daylight, shallow depth of field, subtle micro-expressions, 35mm film grain --ar 21:9"
+      summary: "想试着用 2.33:1 宽银幕做一段欧美剧情片里的双人对手戏。没有靠大场面炫技，重点磨的是人物皮肤的真实质感、眼神压迫感，以及正反打切换时两张脸不能跳戏。",
+      notes: "双人对话镜头最怕眼神飘忽和面部发糊。这条片子前后调了好几轮过肩角度和自然光比，尽量压掉常见的 AI 磨皮感，让情绪停留在微妙的停顿里。"
     },
     {
       id: "3694",
-      title: "圣殿对决 · 奇幻番剧短片",
-      enTitle: "SANCTUARY DUEL · ANIME SHORT",
+      title: "圣殿对决",
+      subtitle: "47 秒奇幻动作番剧短片",
       category: "fantasy",
       categoryLabel: "奇幻动作",
       file: "videos/3694.MP4",
@@ -100,14 +87,13 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: true,
       tools: ["LibTV", "小云雀", "TapNow", "Midjourney"],
-      summary: "47 秒完整高燃奇幻动画短片。从哥特圣殿丁达尔光束远景开场，切入白银女骑士拔剑特写与暗黑法师近身对峙，呈现完整番剧级叙事节奏。",
-      breakdown: "通过远景建立空间压迫感 → 中景武器发光特效 → 双人近景情绪碰撞三段式分镜推进，重点控制盔甲金属反光与长发飘动物理连贯性。",
-      promptSample: "Anime cinematic battle sequence inside grand cathedral, volumetric god rays through stained glass, silver-armored knight girl gripping glowing crystal sword facing dark mage in purple gown, dynamic camera push-in, sakuga lighting"
+      summary: "一条 47 秒的完整奇幻动作短片。从阳光穿透彩绘玻璃的圣殿远景起手，切到白银女骑士拔剑、再到与黑紫法师近身对峙，想把番剧里那种紧绷的开打前奏完整剪出来。",
+      notes: "动作戏难点在于盔甲反光和长发不能糊成一团。我把远景建空间、中景给武器特效、近景给眼神碰撞三段节奏拉开，观感比硬塞长镜头稳很多。"
     },
     {
       id: "25931",
-      title: "失控剧本 · AI 竖屏微短剧",
-      enTitle: "UNSCRIPTED · VERTICAL AI DRAMA",
+      title: "失控剧本",
+      subtitle: "2 分钟完整带字幕竖屏微短剧",
       category: "drama",
       categoryLabel: "竖屏短剧",
       file: "videos/25931.MP4",
@@ -118,16 +104,15 @@ window.PORTFOLIO_DATA = {
       orientation: "portrait",
       featured: true,
       tools: ["小云雀", "即梦 AI", "ChatGPT", "LibTV"],
-      summary: "长达 2 分钟的完整带字幕 AI 竖屏剧情微短剧，涵盖悬疑开篇、多角色对白、暖暗室内转场与强情绪反转，验证 AI 短剧全流程工业化生产能力。",
-      breakdown: "以强冲突黄金三秒开场留住观众，利用多镜头正反打和环境空镜过渡压缩画面穿帮风险，兼顾对白节奏与移动端竖屏构图视觉重心。",
-      promptSample: "Vertical 9:16 modern suspense web-drama, moody warm tungsten apartment lighting, close-up character dialogue with expressive eye movement, dramatic shot-reverse-shot editing, crisp subtitles, cinematic color grading"
+      summary: "一条完整讲完一个小故事的两分钟竖屏短剧，带中文字幕、多角色对白和室内外转场。比起十几秒的画面片段，更想验证自己能不能把一整段有悬念、有反转的剧情撑住。",
+      notes: "长一点的 AI 短剧最怕观众出戏。开篇直接抛悬念抓注意力，中间用室内暖光空镜和正反打把镜头切碎，既顺了节奏，也躲开了单镜头过长容易崩坏的问题。"
     },
     {
       id: "3696",
       title: "裂痕 · 情绪特写版",
-      enTitle: "FRACTURE · CLOSE-UP STUDY",
+      subtitle: "同角色宽银幕情绪调度变体",
       category: "cinematic",
-      categoryLabel: "电影级写实",
+      categoryLabel: "电影感写实",
       file: "videos/3696.MP4",
       poster: "posters/3696.jpg",
       duration: "00:30",
@@ -136,16 +121,15 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: false,
       tools: ["TapNow", "Updream", "即梦 AI"],
-      summary: "同系列宽银幕对手戏的深度情绪变体版本，拉近景别聚焦人物眼神变化与压抑情绪张力，展示同一角色资产在不同表演调度下的稳定复现。",
-      breakdown: "复用角色视觉锚点，收窄镜头焦段突出人物微表情与目光游移，配合柔和自然环境光塑造克制的戏剧氛围。",
-      promptSample: "2.35:1 cinema scope close-up, intense emotional pause between two characters, soft rim lighting, natural skin pores, subtle tearful gaze, 85mm prime lens bokeh, realistic motion dynamics"
+      summary: "和《对峙》用的是同一组角色，但把机位推得更近，专门看人物在沉默、皱眉和欲言又止时的情绪细节，测试同一套角色在不同演法下的稳定程度。",
+      notes: "收窄景别后所有瑕疵都会被放大，所以刻意放慢了头部转动速度，靠浅景深和柔和的侧逆光把注意力锁在眼睛上。"
     },
     {
       id: "3695",
-      title: "独白 · 室内自然光影",
-      enTitle: "MONOLOGUE · NATURAL LIGHT",
+      title: "独白 · 窗边室内光",
+      subtitle: "15 秒单人自然光对话练习",
       category: "cinematic",
-      categoryLabel: "电影级写实",
+      categoryLabel: "电影感写实",
       file: "videos/3695.MP4",
       poster: "posters/3695.jpg",
       duration: "00:15",
@@ -154,16 +138,15 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: false,
       tools: ["Updream", "TapNow", "LibTV"],
-      summary: "15 秒室内单人对话镜头，着重打磨自然侧窗光影、放松的微笑神态以及极易崩坏的手势语言自然度。",
-      breakdown: "使用低幅度缓推镜头配合手势动作约束词，保证手指形态在连续 15 秒自然说话节奏中稳定无畸变。",
-      promptSample: "Cinematic 2.35:1 interior portrait, charismatic man in black shirt speaking calmly at wooden table, soft window key light, natural hand gestures, warm filmic shadows, subtle handheld breathing"
+      summary: "15 秒的室内单人聊天镜头。没有什么戏剧大动作，就是想把自然窗光打在脸上的明暗过渡，以及边说话边比划手势的那种松弛感做自然。",
+      notes: "人物说话带手势是 AI 视频的高危区，手很容易多指或变形。这条主要靠控制手势幅度和自然缓推镜头，让整段 15 秒看下来顺眼不别扭。"
     },
     {
       id: "185137",
-      title: "巷尾午后 · 日系街拍短片",
-      enTitle: "ALLEYWAY AFTERNOON · J-FILM",
+      title: "巷尾午后",
+      subtitle: "日系胶片感青春街拍短片",
       category: "cinematic",
-      categoryLabel: "电影级写实",
+      categoryLabel: "电影感写实",
       file: "videos/185137.MP4",
       poster: "posters/185137.jpg",
       duration: "00:30",
@@ -172,18 +155,17 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: false,
       tools: ["小云雀", "即梦 AI", "Updream"],
-      summary: "30 秒日系胶片感青春生活短片。从楼梯脚步局部特写自然过渡至老街巷口静坐瞬间，营造松弛治愈的清透空气感。",
-      breakdown: "采用“局部动作空镜 + 人物情绪中景”的经典日影剪辑句式，统一低饱和清冷色调与柔和自然日光。",
-      promptSample: "Japanese indie film aesthetic, teenage girl walking down sunlit outdoor stairs then sitting quietly in narrow quiet street alley, soft pastel blue tones, gentle breeze, 35mm analog lens mood"
+      summary: "一条偏日系独立电影氛围的小短片。从走下户外楼梯的脚步局部切到安静小巷里坐着的女孩，色调偏清淡，想留住一点午后发呆的松弛感。",
+      notes: "先用局部脚步空镜带入情绪，再切到人物中景，这种经典的剪辑衔接方式用在 AI 短片里，能明显减弱镜头之间生硬跳切的感觉。"
     },
     {
       id: "3681",
-      title: "练功房初见 · 角色定妆",
-      enTitle: "STUDIO DEBUT · CHAR LOCK 01",
+      title: "练功房初见",
+      subtitle: "同角色跨场景系列 · 01 基准定妆",
       category: "anime",
-      categoryLabel: "角色一致性 PV",
+      categoryLabel: "角色一致性",
       series: "char-lock",
-      sceneLabel: "场景 01 · 练功房定妆",
+      sceneLabel: "01 练功房",
       file: "videos/3681.MP4",
       poster: "posters/3681.jpg",
       duration: "00:10",
@@ -192,18 +174,17 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: false,
       tools: ["TapNow", "LibTV", "Midjourney"],
-      summary: "【跨场景角色一致性系列 #1】粉发少女在午后练功房的基准动态定妆镜头，确立发型、贝雷帽、袖口蝴蝶结与眼神高光等核心锚点。",
-      breakdown: "作为系列基准镜头，确保正面中景下服饰层次、发丝飘动与窗外光影投影完全稳定，为后续多场景迁移打下锚点基础。",
-      promptSample: "High-detail anime character showcase, pink long-haired girl wearing black beret and white-black gothic ribbon coat standing in sunlit dance studio, warm wooden floor reflections, subtle breathing and hair sway"
+      summary: "这一组五条短片，是专门用来测试‘同一个角色换五个场景不换脸’的。第一条先在阳光照进来的练功房里，把粉发少女的贝雷帽、长发和蝴蝶结大衣定下来。",
+      notes: "先把正面中景的基准形象做稳，后面的花海、双人舞、录音棚和沙发场景全部沿用这套基准，确保观众一眼就能认出是同一个人。"
     },
     {
       id: "3682",
-      title: "向日葵花海 · 双人漫步",
-      enTitle: "SUNFLOWER FIELD · CHAR LOCK 02",
+      title: "向日葵花海",
+      subtitle: "同角色跨场景系列 · 02 户外远景",
       category: "anime",
-      categoryLabel: "角色一致性 PV",
+      categoryLabel: "角色一致性",
       series: "char-lock",
-      sceneLabel: "场景 02 · 向日葵花海",
+      sceneLabel: "02 向日葵花海",
       file: "videos/3682.MP4",
       poster: "posters/3682.jpg",
       duration: "00:12",
@@ -212,18 +193,17 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: false,
       tools: ["TapNow", "LibTV", "ComfyUI"],
-      summary: "【跨场景角色一致性系列 #2】粉发少女与金发狐耳少女同框漫步于向日葵与薰衣草花海，远景城堡与明媚天空构成高饱和奇幻童话质感。",
-      breakdown: "验证双角色在宏大户外远景下的服装特征保持度与微风拂过花海的层次感动态，无背景闪烁或人物融化。",
-      promptSample: "Two anime girls holding hands walking along stone path through vibrant sunflower and lavender meadow toward distant fairy-tale castle, bright blue sky with fluffy clouds, gentle wind animation, consistent character outfits"
+      summary: "把粉发少女和她的金发狐耳搭档放进满是向日葵与薰衣草的田园小径，远处是童话城堡，测试两个角色在明亮户外大场景里的背影与行进稳不稳。",
+      notes: "花海元素非常密集，模型很容易把花瓣和人物衣摆糊在一起。调低了画面杂乱度，重点保住两人的服装轮廓和风吹花田的层次感。"
     },
     {
       id: "3683",
-      title: "午后双人舞 · 角色交互",
-      enTitle: "AFTERNOON WALTZ · CHAR LOCK 03",
+      title: "午后双人舞",
+      subtitle: "同角色跨场景系列 · 03 双人互动",
       category: "anime",
-      categoryLabel: "角色一致性 PV",
+      categoryLabel: "角色一致性",
       series: "char-lock",
-      sceneLabel: "场景 03 · 落地窗双人互动",
+      sceneLabel: "03 双人互动",
       file: "videos/3683.MP4",
       poster: "posters/3683.jpg",
       duration: "00:15",
@@ -232,18 +212,17 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: true,
       tools: ["LibTV", "TapNow", "小云雀"],
-      summary: "【跨场景角色一致性系列 #3】落地窗暖光下的双角色面对面牵手互动，展示 AI 在双人肢体接触与眼神呼应上的精细控制能力。",
-      breakdown: "双人同框极易发生服装串色与手部粘连，通过区域参考与分步动态控制，成功锁定两位角色截然不同的发色、瞳色与服装配色。",
-      promptSample: "Two anime girls facing each other holding hands in bright sunlit ballet studio with tall French windows, pink-haired girl in monochrome ribbon coat and blonde fox-eared girl in blue pleated skirt, warm backlit dust motes"
+      summary: "落地窗暖光下的双人牵手互动镜头。比起单人站桩，双人面对面接触更容易出现衣服串色或手部粘连，这条把两位角色的发色、衣服和手部交互都稳住了。",
+      notes: "重点是把粉发黑衣与金发蓝裙两套视觉特征完全隔开，不让模型互相污染颜色，同时留出落地窗逆光的通透空气感。"
     },
     {
       id: "3684",
-      title: "录音室节拍 · 跨景迁移",
-      enTitle: "RECORDING STUDIO · CHAR LOCK 04",
+      title: "录音室节拍",
+      subtitle: "同角色跨场景系列 · 04 现代棚内",
       category: "anime",
-      categoryLabel: "角色一致性 PV",
+      categoryLabel: "角色一致性",
       series: "char-lock",
-      sceneLabel: "场景 04 · 录音棚特写",
+      sceneLabel: "04 录音棚",
       file: "videos/3684.MP4",
       poster: "posters/3684.jpg",
       duration: "00:13",
@@ -252,18 +231,17 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: false,
       tools: ["TapNow", "Updream", "ComfyUI"],
-      summary: "【跨场景角色一致性系列 #4】同一粉发角色无缝迁移至现代专业录音棚，在复杂调音台与监听音箱背景中完成双手戴耳机动态动作。",
-      breakdown: "挑战复杂硬表面室内道具与大幅度抬手动作的融合，角色面部特征在强暗部反差光影下依然高度一致。",
-      promptSample: "Same pink-haired anime girl inside modern music recording studio with mixing console and monitors, putting on studio headphones with playful smile, dramatic window backlight, crisp anime lineart"
+      summary: "把同一个粉发女孩直接切到现代录音棚，在调音台和监听音箱之间戴上耳机。跨度很大的现代室内暗光环境，最能检验角色特征掉不掉线。",
+      notes: "双手抬起戴耳机属于幅度比较大的交互动作，同时背景设备线条很复杂，这条反复筛了几版才挑出手部和脸都干净的一版。"
     },
     {
       id: "3688",
       title: "沙发午茶与小狐狸",
-      enTitle: "TEA TIME & FOX · CHAR LOCK 05",
+      subtitle: "同角色跨场景系列 · 05 三主体同框",
       category: "anime",
-      categoryLabel: "角色一致性 PV",
+      categoryLabel: "角色一致性",
       series: "char-lock",
-      sceneLabel: "场景 05 · 室内沙发三主体",
+      sceneLabel: "05 客厅沙发",
       file: "videos/3688.MP4",
       poster: "posters/3688.jpg",
       duration: "00:10",
@@ -272,14 +250,13 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: false,
       tools: ["LibTV", "小云雀", "TapNow"],
-      summary: "【跨场景角色一致性系列 #5】双角色与一只赤狐同坐欧式复古沙发，验证“双人物 + 萌宠”三主体同框时的稳定交互与温馨番剧氛围。",
-      breakdown: "在三主体高密度画面中保持欧式客厅光影统一，赤狐毛发动态与两位角色的小表情自然呼应。",
-      promptSample: "Two consistent anime girls sitting on vintage beige sofa with a cute fluffy red fox resting between them, cozy sunlit European living room, warm pastel highlights, slice-of-life anime style"
+      summary: "系列的第五个场景：两位主角加上一只赤狐一起坐在复古沙发上聊天。多了一个动物主体，考验的是画面里三个角色各自的微动作能不能互不打架。",
+      notes: "用温暖轻松的室内午后光把人物、沙发纹理和小狐狸融在一个空间里，收尾这组日常向的角色展示。"
     },
     {
       id: "3691",
-      title: "窗边逆光 · 青春独白",
-      enTitle: "GOLDEN HOUR DESK · MOOD",
+      title: "窗边逆光",
+      subtitle: "30 秒竖屏青春氛围短片",
       category: "drama",
       categoryLabel: "竖屏短剧",
       file: "videos/3691.MP4",
@@ -290,14 +267,13 @@ window.PORTFOLIO_DATA = {
       orientation: "portrait",
       featured: false,
       tools: ["即梦 AI", "Updream", "小云雀"],
-      summary: "30 秒竖屏治愈系青春氛围片。暖金色黄昏逆光洒在窗边伏案书写的少年身上，用克制的镜头语言传递细腻情绪。",
-      breakdown: "聚焦逆光轮廓光（Rim Light）与空气浮尘质感，通过抬头望窗与低头书写的节奏切换营造电影级 MV 氛围。",
-      promptSample: "Vertical 9:16 poetic youth film, young Asian man in white shirt writing at wooden desk beside sunlit window, golden hour backlight flare, serene contemplative expression, soft 50mm lens"
+      summary: "一条偏情绪和光影质感的竖屏小短片。黄昏暖金色的光从窗户斜着照进来，少年在桌前写字、抬头看窗外，节奏很慢，适合配轻音乐当氛围切片。",
+      notes: "特意把镜头放慢，让逆光轮廓和人物安静的眼神成为画面主角，不靠花哨运镜也能有故事感。"
     },
     {
       id: "3689",
       title: "水族箱里的倒影",
-      enTitle: "AQUARIUM REFLECTION · CREATIVE",
+      subtitle: "15 秒创意前景构图短片",
       category: "drama",
       categoryLabel: "竖屏短剧",
       file: "videos/3689.MP4",
@@ -308,14 +284,13 @@ window.PORTFOLIO_DATA = {
       orientation: "portrait",
       featured: false,
       tools: ["Updream", "TapNow", "即梦 AI"],
-      summary: "15 秒创意前景构图实验短片。机位隐藏于水族箱内部向外拍摄，透过水草与游动金鱼捕捉年轻男女凑近观鱼的灵动瞬间。",
-      breakdown: "高难度多层景深与水体折射表现：前景游鱼与水草、中景玻璃反光、背景双人微表情三层空间清晰分离。",
-      promptSample: "Vertical 9:16 shot filmed from inside a glowing fish tank looking out, young couple leaning close watching goldfish swim past green aquatic plants, dreamy cyan water reflections, intimate cinematic framing"
+      summary: "想玩一个有意思的机位：把镜头放在鱼缸里面往外拍，透过水草和游过去的金鱼，看凑在玻璃外面发呆的一对年轻人。",
+      notes: "前景金鱼、中景水波玻璃、背景双人表情三层景深叠在一起，挺挑模型的空间理解，这条把前后层次留得比较清楚。"
     },
     {
       id: "3686",
-      title: "林间光束 · 步伐特写",
-      enTitle: "FOREST LIGHT · LOW ANGLE",
+      title: "林间光束",
+      subtitle: "低角度局部步伐运镜镜头",
       category: "fantasy",
       categoryLabel: "奇幻动作",
       file: "videos/3686.MP4",
@@ -326,14 +301,13 @@ window.PORTFOLIO_DATA = {
       orientation: "landscape",
       featured: false,
       tools: ["LibTV", "Midjourney", "TapNow"],
-      summary: "10 秒风格化奇幻低角度运镜镜头。森林丁达尔光柱穿透树冠，低机位平推跟随黑色搭扣短靴的轻盈步伐，背景隐现林间生灵。",
-      breakdown: "作为叙事转场空镜与镜头语言练习，精准控制低角度横移跟拍的脚步落地物理反馈与林间光斑移动。",
-      promptSample: "Low-angle tracking shot in enchanted sunlit forest, volumetric sunbeams cutting through trees, close-up of black buckled boots stepping across mossy stone path, stylized painterly anime cinema aesthetic"
+      summary: "10 秒的奇幻森林低机位跟拍。不露脸，只拍树林丁达尔光束下迈步走过的黑色搭扣短靴和远处隐约的林间生物，用来当片头或转场空镜很有味道。",
+      notes: "用局部动作代替全景，有时候比直接拍全身更稳也更有电影悬念感，这条主要在抠脚步落地的自然度和光斑流动。"
     },
     {
       id: "3693",
-      title: "密林俯拍 · 奇幻穿梭",
-      enTitle: "CANOPY OVERHEAD · AERIAL",
+      title: "密林俯拍",
+      subtitle: "90 度上帝视角奇幻穿梭",
       category: "fantasy",
       categoryLabel: "奇幻动作",
       file: "videos/3693.MP4",
@@ -344,27 +318,8 @@ window.PORTFOLIO_DATA = {
       orientation: "portrait",
       featured: false,
       tools: ["小云雀", "LibTV", "TapNow"],
-      summary: "30 秒竖屏垂直上帝视角（Top-Down）奇幻动画短片，呈现撑油纸伞的粉衣少女与黑影在茂密林冠间追逐穿梭的唯美构图。",
-      breakdown: "垂直 90 度俯拍在 AI 视频中极易出现透视崩塌，本片稳定维持了鸟瞰树冠纹理与双角色的相对运动轨迹。",
-      promptSample: "Vertical 9:16 top-down aerial bird's-eye view over dense lush emerald forest canopy, anime girl in pink dress holding golden parasol gliding through sunlit treetops with dark shadow figure nearby, Ghibli-inspired fluid motion"
-    }
-  ],
-  qaPresets: [
-    {
-      q: "你的核心 AI 视频工具栈和熟练度？",
-      a: "我已跑通从脚本到成片的完整 AI 工具链：视频生成主力使用即梦 AI（85%）、TapNow / LibTV / 小云雀 / Updream / B站 AI 视频工具（80%）；关键帧与风格控制使用 Midjourney（80%）与 ComfyUI（75%）；前期脚本与双语 Prompt 迭代使用 ChatGPT / Claude / Gemini / DeepSeek（90%）。"
-    },
-    {
-      q: "你是如何保证 AI 视频里的角色一致性的？",
-      a: "你可以直接体验本页的「角色一致性实验室」：我通常先用 Midjourney / TapNow / ComfyUI 锁定角色基准定妆图（明确发色、配饰与服装结构锚点），再在跨场景分镜中严格固定英文核心特征词并控制运镜幅度，已经实现同一对二次元角色稳定跨 5 个不同场景连续出镜。"
-    },
-    {
-      q: "你过往的实习经历有哪些量化成果？",
-      a: "我在英国数字创意咨询机构 The Digital Fairy 担任趋势分析师助理（16 个月），累计独立产出 20+ 份 TikTok 亚文化趋势简报（其中 6 个方向被纳入客户商业提案）；整理 3,000+ 条全球视觉案例将团队找图耗时缩短约 40%；协助完成 10+ 个品牌评估并保持 100% 按期交付。"
-    },
-    {
-      q: "你的语言优势和到岗情况？",
-      a: "我拥有 4 年海外全英文学习与工作环境（威斯敏斯特大学本科 + 利兹大学硕士），并在生成式 AI 刚兴起时就第一时间投入研究与实战，能直接啃透英文官方文档和海外前沿节点工作流。目前全职/实习均可，随时可以到岗！联系方式：电话 18138963158 / 邮箱 1163521541@qq.com。"
+      summary: "垂直 90 度从树冠正上方往下拍的竖屏奇幻短片，撑着油纸伞的粉衣少女和一团黑影在浓密绿林间穿梭，视角很特别。",
+      notes: "纯俯拍在 AI 视频里非常容易透视乱飘。这条把树冠纹理稳住之后，只让伞和人物沿着画面对角线走，整体观感干净很多。"
     }
   ]
 };
